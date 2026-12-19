@@ -1,1 +1,2 @@
-"@vocab": http://example.com/
+"@context":
+  "@vocab": http://example.com/
