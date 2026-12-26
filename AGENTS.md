@@ -13,3 +13,7 @@
 ## Test manifest
 
 - Agents must not change `tests/manifest.html`. CI regenerates it from its sources.
+
+## Pull request reviews
+
+- Before you say that a PR lacks review or group support, search the JSON-LD WG meeting minutes for that PR. The group usually meets on Wednesdays; minutes are at `https://www.w3.org/YYYY/MM/DD-json-ld-minutes.html`.
