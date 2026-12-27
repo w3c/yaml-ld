@@ -1,0 +1,8 @@
+{
+  "@context": {
+    "schema": "https://schema.org/"
+  },
+  "schema:name": "Proxima Centauri b",
+  "schema:alternateName": ["Proxima b", "Alpha Centauri Cb"],
+  "@id": "http://dbpedia.org/resource/Proxima_Centauri_b"
+}

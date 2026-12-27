@@ -1,0 +1,7 @@
+'@context':
+  schema: https://schema.org/
+'@id': http://dbpedia.org/resource/Proxima_Centauri_b
+schema:alternateName:
+- Proxima b
+- Alpha Centauri Cb
+schema:name: Proxima Centauri b
