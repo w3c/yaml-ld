@@ -160,8 +160,8 @@
     {
       "@id": "#cir-scalar-i18n-1-positive",
       "@type": ["jld:PositiveEvaluationTest", "jld:ExpandTest"],
-      "name": "language-tagged string with internationalization (ignored without extendedYAML)",
-      "purpose": "Otherwise, the conversion result is mapped through the YAML Core Schema.",
+      "name": "language-tagged string with internationalization (extended profile only)",
+      "purpose": "In the extended profile, scalars with `https://www.w3.org/ns/i18n#` node tags are accepted; the expanded values are strings.",
       "req": "must",
       "option": {"extendedYAML": true, "normative": false},
       "input": "cases/cir-scalar-i18n-1-positive-in.yamlld",
@@ -170,12 +170,21 @@
     {
       "@id": "#cir-scalar-other-1-positive",
       "@type": ["jld:PositiveEvaluationTest", "jld:ExpandTest"],
-      "name": "Scalars with other node tags (ignored without extendedYAML)",
-      "purpose": "Otherwise, the conversion result is mapped through the YAML Core Schema.",
+      "name": "Scalars with other node tags (extended profile only)",
+      "purpose": "In the extended profile, scalars with node tags outside the YAML Core Schema are accepted; the expanded values are native JSON values.",
       "req": "must",
       "option": {"extendedYAML": true, "normative": false},
       "input": "cases/cir-scalar-other-1-positive-in.yamlld",
       "expect": "cases/cir-scalar-other-1-positive-out.yamlld"
+    },
+    {
+      "@id": "#cir-scalar-other-3-negative",
+      "@type": ["jld:NegativeEvaluationTest", "jld:ExpandTest"],
+      "name": "Scalar with a node tag outside the YAML Core Schema",
+      "purpose": "A YAML scalar whose resolved node tag is outside the YAML Core Schema MUST cause loading document failed.",
+      "req": "must",
+      "input": "cases/cir-scalar-other-3-negative-in.yamlld",
+      "expectErrorCode": "loading document failed"
     },
     {
       "@id": "#cr-comments-1-positive",
@@ -271,8 +280,8 @@
     {
       "@id": "#cir-scalar-other-2-positive",
       "@type": ["jld:PositiveEvaluationTest", "jld:ToRDFTest"],
-      "name": "Scalars with other node tags (RDF)  (ignored without extendedYAML)",
-      "purpose": "Otherwise, the conversion result is an RDF literal.",
+      "name": "Scalars with other node tags (RDF) (extended profile only)",
+      "purpose": "In the extended profile, scalars with node tags outside the YAML Core Schema are accepted and converted to RDF literals.",
       "req": "may",
       "option": {"extendedYAML": true, "normative": false},
       "input": "cases/cir-scalar-other-2-positive-in.yamlld",
