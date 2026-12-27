@@ -10,6 +10,12 @@
 - When changing `extended-profile/index.html`, validate the rendered ReSpec output with `make extended-profile`.
 - Assume the repository Makefile works in the user's setup; prefer these targets over hand-written ReSpec commands.
 
+## Extended profile
+
+- `extended-profile/index.html` is an informative W3C Draft Group Note: design material for a possible future YAML-LD revision that makes more use of YAML features such as node tags. `index.html` alone defines conformance.
+- Do not report a difference between the two documents as a defect, and do not change one to match the other.
+- Tests with `normative: false` exercise the Note. Do not judge them against `index.html`.
+
 ## Test manifest
 
 - Agents must not change `tests/manifest.html`. CI regenerates it from its sources.
