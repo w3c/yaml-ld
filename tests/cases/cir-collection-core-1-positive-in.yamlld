@@ -1,0 +1,5 @@
+"@context":
+  "@vocab": http://example.com/
+"@id": http://example.org/test#example
+sequence: !!seq [1, 2]
+mapping: !!map {"@id": http://example.org/test#other}

@@ -1,0 +1,4 @@
+"@context":
+  "@vocab": http://example.com/
+"@id": http://example.org/test#example
+omap: !!omap [{a: 1}, {b: 2}]
