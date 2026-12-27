@@ -1984,6 +1984,106 @@
                   
                 </dl>
               </dd>
+
+              <dt id="cir-collection-core-1-positive">
+                Test cir-collection-core-1-positive Collections with YAML Core Schema tags
+              </dt>
+              <dd>
+                <dl class="entry">
+                  <dt>ID</dt><dd>#cir-collection-core-1-positive</dd></dt>
+                  <dt>Type</dt><dd>jld:PositiveEvaluationTest,jld:ExpandTest</dd>
+                  <dt>Name</dt><dd>Collections with YAML Core Schema tags</dd></dt>
+                  <dt>Purpose</dt><dd>The tags tag:yaml.org,2002:map and tag:yaml.org,2002:seq belong to the YAML Core Schema and do not cause an error.</dd></dt>
+                  <dt>Input</dt><dd><a href="cases/cir-collection-core-1-positive-in.yamlld">cases/cir-collection-core-1-positive-in.yamlld</a></dd></dt>
+                  <dt>References</dt><dd>(<a href="../index.html#node-tags">1</a>)</dd></dt>
+                  <dt>Requirement</dt><dd><strong>must</strong></dd>
+                  
+                  
+                  <dt>Expect</dt><dd><a href="cases/cir-collection-core-1-positive-out.yamlld">cases/cir-collection-core-1-positive-out.yamlld</a></dd>
+                  
+                  
+                </dl>
+              </dd>
+
+              <dt id="cir-collection-other-1-negative">
+                Test cir-collection-other-1-negative Mapping with a local tag
+              </dt>
+              <dd>
+                <dl class="entry">
+                  <dt>ID</dt><dd>#cir-collection-other-1-negative</dd></dt>
+                  <dt>Type</dt><dd>jld:NegativeEvaluationTest,jld:ExpandTest</dd>
+                  <dt>Name</dt><dd>Mapping with a local tag</dd></dt>
+                  <dt>Purpose</dt><dd>A YAML mapping whose resolved node tag is outside the YAML Core Schema MUST cause loading document failed.</dd></dt>
+                  <dt>Input</dt><dd><a href="cases/cir-collection-other-1-negative-in.yamlld">cases/cir-collection-other-1-negative-in.yamlld</a></dd></dt>
+                  <dt>References</dt><dd>(<a href="../index.html#node-tags">1</a>)</dd></dt>
+                  <dt>Requirement</dt><dd><strong>must</strong></dd>
+                  
+                  
+                  
+                  <dt>Expect Error Code</dt><dd>loading document failed</dd>
+                  
+                </dl>
+              </dd>
+
+              <dt id="cir-collection-other-2-negative">
+                Test cir-collection-other-2-negative Sequence with a local tag
+              </dt>
+              <dd>
+                <dl class="entry">
+                  <dt>ID</dt><dd>#cir-collection-other-2-negative</dd></dt>
+                  <dt>Type</dt><dd>jld:NegativeEvaluationTest,jld:ExpandTest</dd>
+                  <dt>Name</dt><dd>Sequence with a local tag</dd></dt>
+                  <dt>Purpose</dt><dd>A YAML sequence whose resolved node tag is outside the YAML Core Schema MUST cause loading document failed.</dd></dt>
+                  <dt>Input</dt><dd><a href="cases/cir-collection-other-2-negative-in.yamlld">cases/cir-collection-other-2-negative-in.yamlld</a></dd></dt>
+                  <dt>References</dt><dd>(<a href="../index.html#node-tags">1</a>)</dd></dt>
+                  <dt>Requirement</dt><dd><strong>must</strong></dd>
+                  
+                  
+                  
+                  <dt>Expect Error Code</dt><dd>loading document failed</dd>
+                  
+                </dl>
+              </dd>
+
+              <dt id="cir-collection-other-3-negative">
+                Test cir-collection-other-3-negative Mapping tagged !!set
+              </dt>
+              <dd>
+                <dl class="entry">
+                  <dt>ID</dt><dd>#cir-collection-other-3-negative</dd></dt>
+                  <dt>Type</dt><dd>jld:NegativeEvaluationTest,jld:ExpandTest</dd>
+                  <dt>Name</dt><dd>Mapping tagged !!set</dd></dt>
+                  <dt>Purpose</dt><dd>The tag tag:yaml.org,2002:set is outside the YAML Core Schema and MUST cause loading document failed.</dd></dt>
+                  <dt>Input</dt><dd><a href="cases/cir-collection-other-3-negative-in.yamlld">cases/cir-collection-other-3-negative-in.yamlld</a></dd></dt>
+                  <dt>References</dt><dd>(<a href="../index.html#node-tags">1</a>)</dd></dt>
+                  <dt>Requirement</dt><dd><strong>must</strong></dd>
+                  
+                  
+                  
+                  <dt>Expect Error Code</dt><dd>loading document failed</dd>
+                  
+                </dl>
+              </dd>
+
+              <dt id="cir-collection-other-4-negative">
+                Test cir-collection-other-4-negative Sequence tagged !!omap
+              </dt>
+              <dd>
+                <dl class="entry">
+                  <dt>ID</dt><dd>#cir-collection-other-4-negative</dd></dt>
+                  <dt>Type</dt><dd>jld:NegativeEvaluationTest,jld:ExpandTest</dd>
+                  <dt>Name</dt><dd>Sequence tagged !!omap</dd></dt>
+                  <dt>Purpose</dt><dd>The tag tag:yaml.org,2002:omap is outside the YAML Core Schema and MUST cause loading document failed.</dd></dt>
+                  <dt>Input</dt><dd><a href="cases/cir-collection-other-4-negative-in.yamlld">cases/cir-collection-other-4-negative-in.yamlld</a></dd></dt>
+                  <dt>References</dt><dd>(<a href="../index.html#node-tags">1</a>)</dd></dt>
+                  <dt>Requirement</dt><dd><strong>must</strong></dd>
+                  
+                  
+                  
+                  <dt>Expect Error Code</dt><dd>loading document failed</dd>
+                  
+                </dl>
+              </dd>
       </dl>
     </section>
   </body>
