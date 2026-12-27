@@ -1,0 +1,5 @@
+%TAG !xsd! http://www.w3.org/2001/XMLSchema%23
+---
+"@context":
+  "@vocab": http://example.com/
+date: !xsd!date "2022-08-08"
