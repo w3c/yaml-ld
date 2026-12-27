@@ -635,7 +635,8 @@
     if it follows the normative statements from this specification
     and can be transformed into a [[JSON-LD11]] representation,
     then back to a conforming YAML-LD document,
-    without loss of semantic information.
+    without changing its [=internal representation=],
+    except for the order of [=map entries=].
   </p>
 
   <p>
@@ -889,8 +890,8 @@
     <section><h3>Goal of this specification</h3>
     <p>
 The goal of this specification is to allow a <a>JSON-LD document</a> to be
-      processed and serialized into YAML, and then back into JSON-LD, without
-      losing any semantic information.</p>
+      serialized into YAML, and then back into JSON-LD, preserving
+      its [=internal representation=] as described in <a href="#conformance" class="sectionRef"></a>.</p>
 
     <p>This is always possible because</p>
 
@@ -1120,7 +1121,8 @@ The goal of this specification is to allow a <a>JSON-LD document</a> to be
         <aside class="note" title="Anchors and aliases are features of YAML serialization">
           <p>
             Converting a YAML-LD document with anchors or aliases to JSON-LD,
-            and then serializing it back to YAML-LD, preserves the semantic data
+            and then serializing it back to YAML-LD, preserves the
+            [=internal representation=] as described in <a href="#conformance" class="sectionRef"></a>,
             but is not expected to recreate the original anchors, aliases,
             or anchor names.
           </p>
