@@ -410,14 +410,14 @@
               </dd>
 
               <dt id="cir-scalar-i18n-1-positive">
-                Test cir-scalar-i18n-1-positive language-tagged string with internationalization (ignored without extendedYAML)
+                Test cir-scalar-i18n-1-positive language-tagged string with internationalization (extended profile only)
               </dt>
               <dd>
                 <dl class="entry">
                   <dt>ID</dt><dd>#cir-scalar-i18n-1-positive</dd></dt>
                   <dt>Type</dt><dd>jld:PositiveEvaluationTest,jld:ExpandTest</dd>
-                  <dt>Name</dt><dd>language-tagged string with internationalization (ignored without extendedYAML)</dd></dt>
-                  <dt>Purpose</dt><dd>Otherwise, the conversion result is mapped through the YAML Core Schema.</dd></dt>
+                  <dt>Name</dt><dd>language-tagged string with internationalization (extended profile only)</dd></dt>
+                  <dt>Purpose</dt><dd>In the extended profile, scalars with <code>https://www.w3.org/ns/i18n#</code> node tags are accepted; the expanded values are strings.</dd></dt>
                   <dt>Input</dt><dd><a href="cases/cir-scalar-i18n-1-positive-in.yamlld">cases/cir-scalar-i18n-1-positive-in.yamlld</a></dd></dt>
                   <dt>References</dt><dd>(<a href="../extended-profile/index.html#cir-scalar-i18n">1</a>)</dd></dt>
                   <dt>Requirement</dt><dd><strong>must</strong></dd>
@@ -434,14 +434,14 @@
               </dd>
 
               <dt id="cir-scalar-other-1-positive">
-                Test cir-scalar-other-1-positive Scalars with other node tags (ignored without extendedYAML)
+                Test cir-scalar-other-1-positive Scalars with other node tags (extended profile only)
               </dt>
               <dd>
                 <dl class="entry">
                   <dt>ID</dt><dd>#cir-scalar-other-1-positive</dd></dt>
                   <dt>Type</dt><dd>jld:PositiveEvaluationTest,jld:ExpandTest</dd>
-                  <dt>Name</dt><dd>Scalars with other node tags (ignored without extendedYAML)</dd></dt>
-                  <dt>Purpose</dt><dd>Otherwise, the conversion result is mapped through the YAML Core Schema.</dd></dt>
+                  <dt>Name</dt><dd>Scalars with other node tags (extended profile only)</dd></dt>
+                  <dt>Purpose</dt><dd>In the extended profile, scalars with node tags outside the YAML Core Schema are accepted; the expanded values are native JSON values.</dd></dt>
                   <dt>Input</dt><dd><a href="cases/cir-scalar-other-1-positive-in.yamlld">cases/cir-scalar-other-1-positive-in.yamlld</a></dd></dt>
                   <dt>References</dt><dd>(<a href="../extended-profile/index.html#cir-scalar-other">1</a>)</dd></dt>
                   <dt>Requirement</dt><dd><strong>must</strong></dd>
@@ -454,6 +454,26 @@
                     <dt>extendedYAML</dt><dd>true</dd>
 <dt>normative</dt><dd>false</dd>
                     </dl></dd>
+                </dl>
+              </dd>
+
+              <dt id="cir-scalar-other-3-negative">
+                Test cir-scalar-other-3-negative Scalar with a node tag outside the YAML Core Schema
+              </dt>
+              <dd>
+                <dl class="entry">
+                  <dt>ID</dt><dd>#cir-scalar-other-3-negative</dd></dt>
+                  <dt>Type</dt><dd>jld:NegativeEvaluationTest,jld:ExpandTest</dd>
+                  <dt>Name</dt><dd>Scalar with a node tag outside the YAML Core Schema</dd></dt>
+                  <dt>Purpose</dt><dd>A YAML scalar whose resolved node tag is outside the YAML Core Schema MUST cause loading document failed.</dd></dt>
+                  <dt>Input</dt><dd><a href="cases/cir-scalar-other-3-negative-in.yamlld">cases/cir-scalar-other-3-negative-in.yamlld</a></dd></dt>
+                  <dt>References</dt><dd>(<a href="../index.html#node-tags">1</a>)</dd></dt>
+                  <dt>Requirement</dt><dd><strong>must</strong></dd>
+                  
+                  
+                  
+                  <dt>Expect Error Code</dt><dd>loading document failed</dd>
+                  
                 </dl>
               </dd>
 
@@ -662,14 +682,14 @@
               </dd>
 
               <dt id="cir-scalar-other-2-positive">
-                Test cir-scalar-other-2-positive Scalars with other node tags (RDF)  (ignored without extendedYAML)
+                Test cir-scalar-other-2-positive Scalars with other node tags (RDF) (extended profile only)
               </dt>
               <dd>
                 <dl class="entry">
                   <dt>ID</dt><dd>#cir-scalar-other-2-positive</dd></dt>
                   <dt>Type</dt><dd>jld:PositiveEvaluationTest,jld:ToRDFTest</dd>
-                  <dt>Name</dt><dd>Scalars with other node tags (RDF)  (ignored without extendedYAML)</dd></dt>
-                  <dt>Purpose</dt><dd>Otherwise, the conversion result is an RDF literal.</dd></dt>
+                  <dt>Name</dt><dd>Scalars with other node tags (RDF) (extended profile only)</dd></dt>
+                  <dt>Purpose</dt><dd>In the extended profile, scalars with node tags outside the YAML Core Schema are accepted and converted to RDF literals.</dd></dt>
                   <dt>Input</dt><dd><a href="cases/cir-scalar-other-2-positive-in.yamlld">cases/cir-scalar-other-2-positive-in.yamlld</a></dd></dt>
                   <dt>References</dt><dd>(<a href="../extended-profile/index.html#cir-scalar-other">1</a>)</dd></dt>
                   <dt>Requirement</dt><dd><strong>may</strong></dd>
