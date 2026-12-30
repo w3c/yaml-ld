@@ -391,6 +391,10 @@
   <section id='sotd'>
     <p>This specification was initially developed by the
       <a href="https://www.w3.org/community/json-ld/">JSON-LD Community Group</a>.</p>
+    <p>The Working Group is seeking wide review of this document.
+      Please send comments as
+      <a href="https://github.com/w3c/yaml-ld/issues">GitHub issues</a>
+      by 6 April 2027.</p>
   </section>
 
   <section>
@@ -1499,17 +1503,23 @@ enum YamlLdErrorCode {
        The <code>+yaml</code> structured syntax suffix uses the same
        security considerations as <code>application/yaml</code>
        (<a data-cite="RFC9512#section-2.2">The +yaml Structured Syntax Suffix</a>).</p>
-    <p>
+    <p id="sec-aliases">
       Aliases can expand a compact YAML graph into a much larger JSON-LD tree,
       including when the graph is acyclic
       (see <a data-cite="RFC9512#section-4.2">Resource Exhaustion</a>).
       See also <a href="#aa-cycles">cyclic YAML graphs</a>.
     </p>
-    <p>
+    <p id="sec-tags">
       YAML tags can trigger unexpected code execution in some parsers,
       including language constructors such as <code>!!python/object</code>
       (see <a data-cite="RFC9512#section-4.1">Arbitrary Code Execution</a>
       and <a href="#node-tags">node tags</a>).
+    </p>
+    <p id="sec-html">
+      Software that inserts untrusted data into YAML-LD embedded in HTML needs to follow the
+      <a data-cite="JSON-LD11#restrictions-for-contents-of-json-ld-script-elements">restrictions
+      for contents of script elements</a>. In YAML, the escape sequence <code>\x3C</code>
+      for <code>&lt;</code> is available only in double-quoted scalars.
     </p>
   </section>
 
@@ -1517,6 +1527,30 @@ enum YamlLdErrorCode {
     <h2>Privacy Considerations</h2>
 
     <p>See <a data-cite="JSON-LD11#privacy">Privacy considerations in JSON-LD 1.1</a>.
+    </p>
+    <p id="privacy-comments">
+      Comments and <a>anchor names</a> are absent from the
+      [=internal representation=], and therefore from JSON-LD or RDF
+      produced from a <a>YAML-LD document</a>, but they remain readable in the document itself.
+      Authors can disclose personal or confidential information in them by mistake,
+      and tools that inspect only the converted data do not detect it.
+      Publishers can review comments and anchor names before they publish a document.
+    </p>
+  </section>
+
+  <section id="i18n" class="informative">
+    <h2>Internationalization Considerations</h2>
+
+    <p>
+      See <a data-cite="JSON-LD11#string-internationalization">String Internationalization</a>
+      and <a data-cite="JSON-LD11#internationalization">Internationalization Considerations</a>
+      in JSON-LD 1.1.
+    </p>
+    <p id="i18n-comments">
+      YAML has no means of stating the language or base direction of a comment.
+      Text that needs this information can be expressed as data, using
+      <code>@language</code> and <code>@direction</code>, rather than as a comment.
+    </p>
   </section>
 
   <section id="int" class="informative">
@@ -1583,7 +1617,7 @@ enum YamlLdErrorCode {
   <section id="iana" class="appendix normative">
     <h2>IANA Considerations</h2>
 
-    <p>This section has been submitted to the Internet Engineering Steering
+    <p>This section will be submitted to the Internet Engineering Steering
       Group (IESG) for review, approval, and registration with IANA.</p>
     <p>
       This section describes the information required to register the above media type according to [[RFC6838]]
