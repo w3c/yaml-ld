@@ -14,11 +14,11 @@
 
 - `extended-profile/index.html` is an informative W3C Draft Group Note: design material for a possible future YAML-LD revision that makes more use of YAML features such as node tags. `index.html` alone defines conformance.
 - Do not report a difference between the two documents as a defect, and do not change one to match the other.
-- Tests with `normative: false` exercise the Note. Do not judge them against `index.html`.
+- Tests in `extended-profile/tests/` exercise the Note. Do not judge them against `index.html`, and do not list them in `tests/manifest.jsonld`.
 
 ## Test manifest
 
-- Agents must not change `tests/manifest.html`. CI regenerates it from its sources.
+- Agents must not change `tests/manifest.html` or `extended-profile/tests/manifest.html`. CI regenerates them from their sources.
 
 ## Pull request reviews
 
