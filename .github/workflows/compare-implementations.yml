@@ -1,0 +1,23 @@
+# Shows the results of each implementation for the tests that a pull request adds, and for the tests whose result it changes.
+# The tables are in the summary of the run.
+name: Compare implementations
+
+on:
+  pull_request:
+    branches: [ main ]
+    paths:
+      - '.github/workflows/compare-implementations.yml'
+      - 'tests/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: compare-implementations-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  compare:
+    uses: iolanta-tech/earl.report/.github/workflows/compare-specification.yml@434eeebd3c2a43decb1f721ad6df4574e8361b20
+    with:
+      specification: yaml-ld
