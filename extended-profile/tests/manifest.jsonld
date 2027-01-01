@@ -1,0 +1,40 @@
+{
+  "@context": ["../../tests/context.jsonld", {"@base": "manifest"}],
+  "@id": "",
+  "@type": "mf:Manifest",
+  "name": "Tests using YAML-LD Extended Profile",
+  "description": "These informative tests exercise the [YAML-LD Extended Profile](https://w3c.github.io/yaml-ld/extended-profile/), design material for a possible future YAML-LD revision. They are not part of the YAML-LD 1.0 conformance test suite.",
+  "baseIri": "https://w3c.github.io/yaml-ld/extended-profile/tests/",
+  "sequence": [
+    {
+      "@id": "#cir-scalar-i18n-1-positive",
+      "@type": ["jld:PositiveEvaluationTest", "jld:ExpandTest"],
+      "name": "language-tagged string with internationalization (extended profile only)",
+      "purpose": "In the extended profile, scalars with `https://www.w3.org/ns/i18n#` node tags are accepted; the expanded values are strings.",
+      "req": "must",
+      "option": {"normative": false},
+      "input": "cases/cir-scalar-i18n-1-positive-in.yamlld",
+      "expect": "cases/cir-scalar-i18n-1-positive-out.yamlld"
+    },
+    {
+      "@id": "#cir-scalar-other-1-positive",
+      "@type": ["jld:PositiveEvaluationTest", "jld:ExpandTest"],
+      "name": "Scalars with other node tags (extended profile only)",
+      "purpose": "In the extended profile, scalars with node tags outside the YAML Core Schema are accepted; the expanded values are native JSON values.",
+      "req": "must",
+      "option": {"normative": false},
+      "input": "cases/cir-scalar-other-1-positive-in.yamlld",
+      "expect": "cases/cir-scalar-other-1-positive-out.yamlld"
+    },
+    {
+      "@id": "#cir-scalar-other-2-positive",
+      "@type": ["jld:PositiveEvaluationTest", "jld:ToRDFTest"],
+      "name": "Scalars with other node tags (RDF) (extended profile only)",
+      "purpose": "In the extended profile, scalars with node tags outside the YAML Core Schema are accepted and converted to RDF literals.",
+      "req": "may",
+      "option": {"normative": false},
+      "input": "cases/cir-scalar-other-2-positive-in.yamlld",
+      "expect": "cases/cir-scalar-other-2-positive-out.nq"
+    }
+  ]
+}
