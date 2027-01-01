@@ -19,6 +19,7 @@
 ## Test manifest
 
 - Agents must not change `tests/manifest.html` or `extended-profile/tests/manifest.html`. CI regenerates them from their sources.
+- After CI adds a `Generate test manifest` commit to a PR, `gh pr checks` omits the workflow runs that wait for approval on it. List them with `gh run list --commit <sha>`, and ask a maintainer to approve them before you report that CI passed.
 
 ## Pull request reviews
 
