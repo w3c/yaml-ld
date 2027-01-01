@@ -5,7 +5,7 @@
   <head>
     <title>Tests using YAML-LD JSON Profile</title>
     <meta http-equiv="Content-Type" content="text/html;charset=utf-8">
-    <link rel="alternate" href="undefined">
+    <link rel="alternate" href="manifest.jsonld">
     <link rel="stylesheet" href="https://www.w3.org/StyleSheets/TR/base">
     <style>
       dl.entry dt { font-weight: bold}
@@ -25,7 +25,7 @@
 
       <p>
         This is an HTML version of a test manifest. The JSON-LD version of this manifest may be found at
-        <a href="manifest.jsonld.jsonld">manifest.jsonld.jsonld</a>.
+        <a href="manifest.jsonld">manifest.jsonld</a>.
         The manifest vocabulary is described in the
         <a href="https://w3c.github.io/json-ld-api/tests/vocab.html">JSON-LD Test Vocabulary</a> (
         <a href="https://w3c.github.io/json-ld-api/tests/vocab.jsonld">JSON-LD</a>,
@@ -401,59 +401,7 @@
                   
                   <dt>Expect</dt><dd><a href="cases/cir-scalar-core-1-positive-out.yamlld">cases/cir-scalar-core-1-positive-out.yamlld</a></dd>
                   
-                  <dt>Options</dt>
-                    <dd><dl class="options">
-                    <dt>extendedYAML</dt><dd>true</dd>
-<dt>normative</dt><dd>false</dd>
-                    </dl></dd>
-                </dl>
-              </dd>
-
-              <dt id="cir-scalar-i18n-1-positive">
-                Test cir-scalar-i18n-1-positive language-tagged string with internationalization (extended profile only)
-              </dt>
-              <dd>
-                <dl class="entry">
-                  <dt>ID</dt><dd>#cir-scalar-i18n-1-positive</dd></dt>
-                  <dt>Type</dt><dd>jld:PositiveEvaluationTest,jld:ExpandTest</dd>
-                  <dt>Name</dt><dd>language-tagged string with internationalization (extended profile only)</dd></dt>
-                  <dt>Purpose</dt><dd>In the extended profile, scalars with <code>https://www.w3.org/ns/i18n#</code> node tags are accepted; the expanded values are strings.</dd></dt>
-                  <dt>Input</dt><dd><a href="cases/cir-scalar-i18n-1-positive-in.yamlld">cases/cir-scalar-i18n-1-positive-in.yamlld</a></dd></dt>
-                  <dt>References</dt><dd>(<a href="../extended-profile/index.html#cir-scalar-i18n">1</a>)</dd></dt>
-                  <dt>Requirement</dt><dd><strong>must</strong></dd>
                   
-                  
-                  <dt>Expect</dt><dd><a href="cases/cir-scalar-i18n-1-positive-out.yamlld">cases/cir-scalar-i18n-1-positive-out.yamlld</a></dd>
-                  
-                  <dt>Options</dt>
-                    <dd><dl class="options">
-                    <dt>extendedYAML</dt><dd>true</dd>
-<dt>normative</dt><dd>false</dd>
-                    </dl></dd>
-                </dl>
-              </dd>
-
-              <dt id="cir-scalar-other-1-positive">
-                Test cir-scalar-other-1-positive Scalars with other node tags (extended profile only)
-              </dt>
-              <dd>
-                <dl class="entry">
-                  <dt>ID</dt><dd>#cir-scalar-other-1-positive</dd></dt>
-                  <dt>Type</dt><dd>jld:PositiveEvaluationTest,jld:ExpandTest</dd>
-                  <dt>Name</dt><dd>Scalars with other node tags (extended profile only)</dd></dt>
-                  <dt>Purpose</dt><dd>In the extended profile, scalars with node tags outside the YAML Core Schema are accepted; the expanded values are native JSON values.</dd></dt>
-                  <dt>Input</dt><dd><a href="cases/cir-scalar-other-1-positive-in.yamlld">cases/cir-scalar-other-1-positive-in.yamlld</a></dd></dt>
-                  <dt>References</dt><dd>(<a href="../extended-profile/index.html#cir-scalar-other">1</a>)</dd></dt>
-                  <dt>Requirement</dt><dd><strong>must</strong></dd>
-                  
-                  
-                  <dt>Expect</dt><dd><a href="cases/cir-scalar-other-1-positive-out.yamlld">cases/cir-scalar-other-1-positive-out.yamlld</a></dd>
-                  
-                  <dt>Options</dt>
-                    <dd><dl class="options">
-                    <dt>extendedYAML</dt><dd>true</dd>
-<dt>normative</dt><dd>false</dd>
-                    </dl></dd>
                 </dl>
               </dd>
 
@@ -673,35 +621,7 @@
                   
                   <dt>Expect</dt><dd><a href="cases/cir-scalar-core-2-positive-out.nq">cases/cir-scalar-core-2-positive-out.nq</a></dd>
                   
-                  <dt>Options</dt>
-                    <dd><dl class="options">
-                    <dt>extendedYAML</dt><dd>true</dd>
-<dt>normative</dt><dd>false</dd>
-                    </dl></dd>
-                </dl>
-              </dd>
-
-              <dt id="cir-scalar-other-2-positive">
-                Test cir-scalar-other-2-positive Scalars with other node tags (RDF) (extended profile only)
-              </dt>
-              <dd>
-                <dl class="entry">
-                  <dt>ID</dt><dd>#cir-scalar-other-2-positive</dd></dt>
-                  <dt>Type</dt><dd>jld:PositiveEvaluationTest,jld:ToRDFTest</dd>
-                  <dt>Name</dt><dd>Scalars with other node tags (RDF) (extended profile only)</dd></dt>
-                  <dt>Purpose</dt><dd>In the extended profile, scalars with node tags outside the YAML Core Schema are accepted and converted to RDF literals.</dd></dt>
-                  <dt>Input</dt><dd><a href="cases/cir-scalar-other-2-positive-in.yamlld">cases/cir-scalar-other-2-positive-in.yamlld</a></dd></dt>
-                  <dt>References</dt><dd>(<a href="../extended-profile/index.html#cir-scalar-other">1</a>)</dd></dt>
-                  <dt>Requirement</dt><dd><strong>may</strong></dd>
                   
-                  
-                  <dt>Expect</dt><dd><a href="cases/cir-scalar-other-2-positive-out.nq">cases/cir-scalar-other-2-positive-out.nq</a></dd>
-                  
-                  <dt>Options</dt>
-                    <dd><dl class="options">
-                    <dt>extendedYAML</dt><dd>true</dd>
-<dt>normative</dt><dd>false</dd>
-                    </dl></dd>
                 </dl>
               </dd>
 
