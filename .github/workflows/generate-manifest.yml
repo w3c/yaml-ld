@@ -7,6 +7,7 @@ on:
       - '.github/workflows/generate-manifest.yml'
       - 'index.html'
       - 'extended-profile/index.html'
+      - 'extended-profile/tests/**'
       - 'package.json'
       - 'package-lock.json'
       - 'tests/**'
@@ -34,7 +35,9 @@ jobs:
       - name: Check for manifest changes
         id: changes
         run: |
-          if git diff --quiet --ignore-space-at-eol -- tests/manifest.html; then
+          # Make `git diff` see a page that is not committed yet.
+          git add --intent-to-add extended-profile/tests/manifest.html
+          if git diff --quiet --ignore-space-at-eol -- tests/manifest.html extended-profile/tests/manifest.html; then
             echo 'changed=false' >> "$GITHUB_OUTPUT"
           else
             echo 'changed=true' >> "$GITHUB_OUTPUT"
@@ -45,7 +48,7 @@ jobs:
       - uses: stefanzweifel/git-auto-commit-action@v5
         if: steps.changes.outputs.changed == 'true' && github.event.pull_request.head.repo.full_name == github.repository
         with:
-          file_pattern: tests/manifest.html
+          file_pattern: tests/manifest.html extended-profile/tests/manifest.html
           commit_message: Generate test manifest
           commit_user_name: Report generation bot
           commit_user_email: '<>'
