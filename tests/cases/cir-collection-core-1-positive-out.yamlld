@@ -1,0 +1,6 @@
+- "@id": http://example.org/test#example
+  http://example.com/sequence:
+  - "@value": 1
+  - "@value": 2
+  http://example.com/mapping:
+  - "@id": http://example.org/test#other

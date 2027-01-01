@@ -1218,8 +1218,15 @@ The goal of this specification is to allow a <a>JSON-LD document</a> to be
           <a data-cite="YAML#103-core-schema">YAML Core Schema</a>.
         </p>
 
-        <p id="node-tags" data-tests="manifest.html#cir-scalar-other-3-negative">
-          A <a>YAML scalar</a> whose resolved <a>node tag</a> is outside the
+        <p id="node-tags" data-tests="
+          manifest.html#cir-scalar-other-3-negative,
+          manifest.html#cir-collection-core-1-positive,
+          manifest.html#cir-collection-other-1-negative,
+          manifest.html#cir-collection-other-2-negative,
+          manifest.html#cir-collection-other-3-negative,
+          manifest.html#cir-collection-other-4-negative">
+          A <a>YAML scalar</a>, <a>YAML mapping</a> or <a>YAML sequence</a>
+          whose resolved <a>node tag</a> is outside the
           <a data-cite="YAML#103-core-schema">YAML Core Schema</a>
           MUST cause a
           <a data-cite="JSON-LD11-API#dom-jsonlderrorcode-loading-document-failed">loading-document-failed</a>

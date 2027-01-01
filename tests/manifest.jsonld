@@ -991,6 +991,51 @@
       "req": "must",
       "input": "cases/yaml-schema/yaml11-yes-upper-in.yamlld",
       "expect": "cases/yaml-schema/yaml11-yes-upper-out.yamlld"
+    },
+    {
+      "@id": "#cir-collection-core-1-positive",
+      "@type": ["jld:PositiveEvaluationTest", "jld:ExpandTest"],
+      "name": "Collections with YAML Core Schema tags",
+      "purpose": "The tags tag:yaml.org,2002:map and tag:yaml.org,2002:seq belong to the YAML Core Schema and do not cause an error.",
+      "req": "must",
+      "input": "cases/cir-collection-core-1-positive-in.yamlld",
+      "expect": "cases/cir-collection-core-1-positive-out.yamlld"
+    },
+    {
+      "@id": "#cir-collection-other-1-negative",
+      "@type": ["jld:NegativeEvaluationTest", "jld:ExpandTest"],
+      "name": "Mapping with a local tag",
+      "purpose": "A YAML mapping whose resolved node tag is outside the YAML Core Schema MUST cause loading document failed.",
+      "req": "must",
+      "input": "cases/cir-collection-other-1-negative-in.yamlld",
+      "expectErrorCode": "loading document failed"
+    },
+    {
+      "@id": "#cir-collection-other-2-negative",
+      "@type": ["jld:NegativeEvaluationTest", "jld:ExpandTest"],
+      "name": "Sequence with a local tag",
+      "purpose": "A YAML sequence whose resolved node tag is outside the YAML Core Schema MUST cause loading document failed.",
+      "req": "must",
+      "input": "cases/cir-collection-other-2-negative-in.yamlld",
+      "expectErrorCode": "loading document failed"
+    },
+    {
+      "@id": "#cir-collection-other-3-negative",
+      "@type": ["jld:NegativeEvaluationTest", "jld:ExpandTest"],
+      "name": "Mapping tagged !!set",
+      "purpose": "The tag tag:yaml.org,2002:set is outside the YAML Core Schema and MUST cause loading document failed.",
+      "req": "must",
+      "input": "cases/cir-collection-other-3-negative-in.yamlld",
+      "expectErrorCode": "loading document failed"
+    },
+    {
+      "@id": "#cir-collection-other-4-negative",
+      "@type": ["jld:NegativeEvaluationTest", "jld:ExpandTest"],
+      "name": "Sequence tagged !!omap",
+      "purpose": "The tag tag:yaml.org,2002:omap is outside the YAML Core Schema and MUST cause loading document failed.",
+      "req": "must",
+      "input": "cases/cir-collection-other-4-negative-in.yamlld",
+      "expectErrorCode": "loading document failed"
     }
   ]
 }
