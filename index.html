@@ -639,8 +639,36 @@
     if it follows the normative statements from this specification
     and can be transformed into a [[JSON-LD11]] representation,
     then back to a conforming YAML-LD document,
-    without loss of semantic information.
+    without changing its [=internal representation=],
+    except for the order of [=map entries=].
   </p>
+
+  <aside class="note" title="Order of map entries">
+    <p>
+      The keys of a <a>YAML mapping</a> have
+      <a data-cite="YAML#3221-mapping-key-order">no order</a> in the <a>representation graph</a>.
+      A processor can therefore write them in any order, and key order
+      <a href="#comments-as-whitespace">does not convey application level information</a>.
+      Many YAML libraries keep the order in practice, but YAML-LD does not guarantee it.
+      A <a>YAML sequence</a> is ordered, so an [=array=] keeps the order of its items.
+    </p>
+    <p>For example, consider this JSON-LD document:</p>
+    <pre class="example json"
+         data-include="examples/map-entry-order.jsonld"
+         data-include-format="text"
+         data-content-type="application/ld+json"
+         title="JSON-LD document with @id as the last map entry"></pre>
+    <p>
+      A YAML library that sorts mapping keys can serialize it as follows.
+      The keys are in a different order, but the items of
+      <code>schema:alternateName</code> are not:
+    </p>
+    <pre class="example yaml"
+         data-include="examples/map-entry-order.yamlld"
+         data-include-format="text"
+         data-content-type="application/ld+yaml"
+         title="The same document in YAML-LD, with sorted mapping keys"></pre>
+  </aside>
 
   <p>
     For convenience, normative statements for documents are often phrased
@@ -893,8 +921,8 @@
     <section><h3>Goal of this specification</h3>
     <p>
 The goal of this specification is to allow a <a>JSON-LD document</a> to be
-      processed and serialized into YAML, and then back into JSON-LD, without
-      losing any semantic information.</p>
+      serialized into YAML, and then back into JSON-LD, preserving
+      its [=internal representation=] as described in <a href="#conformance" class="sectionRef"></a>.</p>
 
     <p>This is always possible because</p>
 
@@ -1124,7 +1152,8 @@ The goal of this specification is to allow a <a>JSON-LD document</a> to be
         <aside class="note" title="Anchors and aliases are features of YAML serialization">
           <p>
             Converting a YAML-LD document with anchors or aliases to JSON-LD,
-            and then serializing it back to YAML-LD, preserves the semantic data
+            and then serializing it back to YAML-LD, preserves the
+            [=internal representation=] as described in <a href="#conformance" class="sectionRef"></a>,
             but is not expected to recreate the original anchors, aliases,
             or anchor names.
           </p>
